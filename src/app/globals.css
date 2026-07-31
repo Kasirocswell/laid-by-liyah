@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Laid by Liyah — brand design tokens
+   Pulled from the pitch deck: pink leopard + black + white-marble aesthetic.
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core palette */
+  --lbl-pink: #e7a3c1; /* signature leopard pink */
+  --lbl-pink-deep: #cf6f9c; /* CTA / accents */
+  --lbl-pink-soft: #f6dbe8; /* soft fills, chips */
+  --lbl-rose-bg: #e6b0c8; /* the pink "wall" hero background */
+  --lbl-ink: #1b1b1b; /* the dark policy sections */
+  --lbl-ink-soft: #2a2a2a;
+  --lbl-marble: #f7f5f3; /* white marble sections */
+  --lbl-cream: #fbf8f6;
+  --lbl-line: #ecdfe6; /* hairline borders on light */
+
+  --background: var(--lbl-cream);
+  --foreground: var(--lbl-ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-pink: var(--lbl-pink);
+  --color-pink-deep: var(--lbl-pink-deep);
+  --color-pink-soft: var(--lbl-pink-soft);
+  --color-rose-bg: var(--lbl-rose-bg);
+  --color-ink: var(--lbl-ink);
+  --color-ink-soft: var(--lbl-ink-soft);
+  --color-marble: var(--lbl-marble);
+  --color-cream: var(--lbl-cream);
+  --color-line: var(--lbl-line);
+
+  /* Fonts wired from next/font in layout.tsx */
+  --font-sans: var(--font-poppins);
+  --font-serif: var(--font-playfair);
+  --font-script: var(--font-script);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Uppercase letter-spaced label like the deck */
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+/* Script logo type */
+.script {
+  font-family: var(--font-script), cursive;
+  line-height: 1;
+}
+
+.serif {
+  font-family: var(--font-serif), serif;
+}
+
+/* Leopard-spot texture via layered radial gradients — no image asset needed */
+.leopard {
+  background-color: var(--lbl-pink);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(27, 27, 27, 0.55) 0 6px, transparent 7px),
+    radial-gradient(circle at 22% 34%, rgba(27, 27, 27, 0.28) 7px 11px, transparent 12px),
+    radial-gradient(circle at 68% 22%, rgba(27, 27, 27, 0.55) 0 5px, transparent 6px),
+    radial-gradient(circle at 71% 27%, rgba(27, 27, 27, 0.28) 6px 10px, transparent 11px),
+    radial-gradient(circle at 45% 62%, rgba(27, 27, 27, 0.55) 0 6px, transparent 7px),
+    radial-gradient(circle at 48% 66%, rgba(27, 27, 27, 0.28) 7px 11px, transparent 12px),
+    radial-gradient(circle at 82% 72%, rgba(27, 27, 27, 0.55) 0 5px, transparent 6px),
+    radial-gradient(circle at 12% 80%, rgba(27, 27, 27, 0.55) 0 5px, transparent 6px);
+  background-size: 180px 180px;
+}
+
+/* Subtle marble wash */
+.marble {
+  background-color: var(--lbl-marble);
+  background-image:
+    radial-gradient(1200px 500px at 10% -10%, rgba(231, 163, 193, 0.12), transparent 60%),
+    radial-gradient(900px 400px at 110% 20%, rgba(207, 111, 156, 0.08), transparent 55%);
+}
+
+/* Torn-paper divider edge echoing the deck */
+.torn-bottom {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='40' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H1200 V22 C1080,34 1010,14 920,26 C820,39 760,18 660,28 C560,38 500,16 400,27 C300,38 240,20 140,29 C70,35 30,24 0,30 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='40' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H1200 V22 C1080,34 1010,14 920,26 C820,39 760,18 660,28 C560,38 500,16 400,27 C300,38 240,20 140,29 C70,35 30,24 0,30 Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.floaty { animation: floaty 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty { animation: none; }
+  html { scroll-behavior: auto; }
 }
